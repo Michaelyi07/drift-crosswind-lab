@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>风迹 · 侧风落区实验</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<header><b><svg width="39" height="34" viewBox="0 0 39 34" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M1 29Q17 -17 36 29M1 29Q16 3 27 29"/><circle cx="36" cy="29" r="2"/></svg>风迹 <small>DRIFT LAB</small></b><span>运动力学　 /　 实验 01</span></header>
+<main><aside>
+<h1>侧风落区实验</h1><p>在相同发射条件下，比较两组侧风。</p>
+<nav><button id="base">无风标定</button><button id="pair">反向侧风</button><button id="layers">分段坡地</button></nav>
+<form id="settings" novalidate>
+<h3>发射与地形</h3><div class="fields">
+<label>初速 v　m/s<input id="v" type="number" min="5" max="45" step="any" value="20"></label>
+<label>仰角 θ　°<input id="angle" type="number" min="15" max="75" step="any" value="30"></label>
+<label>重力 g　m/s²<input id="g" type="number" min="5" max="15" step="any" value="10"></label>
+<label>阻力 k　m⁻¹<input id="k" type="number" min="0" max=".05" step="any" value=".014"></label>
+<label>地面坡度　%<input id="s" type="number" min="-15" max="15" step="any" value="0"></label><div id="ideal"></div></div>
+<h3>横风分段 <small>沿 y 轴 · m/s</small></h3>
+<div id="wind"></div><p>正值向左，负值向右，范围 ±15 m/s。</p>
+<button class="primary" id="apply">应用并回到起点</button><div id="notice" role="alert"></div></form></aside>
+<article>
+<div class="bar"><button class="primary" id="play">▶　运行</button><button id="step">单步</button><button id="reset">复位</button><button id="end">到落地</button><output id="clock"></output></div>
+<input id="seek" type="range" min="0" value="0" aria-label="回看积分步">
+<div class="duo"><section><h2>方案 A <small>侧视　x / z</small></h2><canvas id="a"></canvas><div id="ra"></div></section>
+<section><h2>方案 B <small>侧视　x / z</small></h2><canvas id="b"></canvas><div id="rb"></div></section></div>
+<section><h2>落区俯视 <small>十字为真空落点　·　虚线为预演</small></h2><canvas id="map"></canvas><div id="diff"></div></section>
+<footer>固定步长 1/240 s　·　RK4　·　读数为触地预测，实线跟随当前步。误差取水平面距离。</footer></article></main>
+<script src="flight.js"></script><script src="ui.js"></script></html>
